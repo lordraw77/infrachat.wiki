@@ -1,1 +1,46 @@
-Welcome to the infrachat wiki!
+> _This page is generated from [`docs/index.md`](https://github.com/lordraw77/infrachat/blob/main/docs/index.md) in the repository. Edit it there: changes made in the wiki are overwritten._
+
+<p align="center"><img src="https://raw.githubusercontent.com/lordraw77/infrachat/main/docs/assets/logo-256.png" alt="InfraChat logo" width="128"></p>
+
+# InfraChat
+
+**Manage your infrastructure by chatting with it.** InfraChat is a web UI (Angular + FastAPI) in front of an LLM agent that talks to your **Proxmox** cluster and to your **Linux servers over SSH** through [MCP](https://modelcontextprotocol.io) servers.
+
+![InfraChat chat view](https://raw.githubusercontent.com/lordraw77/infrachat/main/docs/assets/screenshots/chat.png)
+
+You ask in plain language ("which VMs are stopped?", "check the disk of docker-01 and list its containers", "snapshot VM 105 before the upgrade"). InfraChat picks the right tools, runs them, and shows both the answer and every tool call it made.
+
+## What you get
+
+- **Natural-language operations** on Proxmox (VMs, containers, storage, backups, snapshots, cluster) and on several Linux hosts (commands, files, services, packages, Docker, logs).
+- **Live answers**: the reply is streamed token by token, tool calls appear as they run, and a **Stop** button interrupts even a slow model or tool.
+- **Your choice of model**: local [Ollama](https://ollama.com) (restricted to loopback and private networks), NVIDIA's cloud API, any other OpenAI-compatible provider (OpenRouter, Groq, Gemini, Cerebras, Mistral, LM Studio, ...).
+- **A smart router** that exposes only the tools a request needs (Proxmox, Linux, or both), keeping prompts small.
+- **Everything configurable from the GUI**: providers, Proxmox credentials, SSH servers, limits. Changes are written to `.env`.
+- **Safety nets**: a cap on tool-call rounds per request, automatic restart of crashed MCP servers, a CSRF / DNS-rebinding guard.
+- **Light and dark themes**, chat history, multi-architecture Docker image (`amd64`, `arm64`).
+
+## How it works
+
+```
+Browser (Angular)  ->  FastAPI server  ->  agent (router + LLM loop)
+                                              |- Proxmox MCP  (docker run -i)
+                                              '- Linux SSH MCP (docker run -i)
+```
+
+Read [Architecture](Architecture) for the details.
+
+## Where to go next
+
+| I want to... | Read |
+| --- | --- |
+| Install it | [Getting started](Getting-Started) |
+| Learn the interface | [User guide](User-Guide) |
+| Tune settings and environment variables | [Configuration](Configuration) |
+| Put it behind nginx, Caddy or Traefik | [Reverse proxy](Reverse-Proxy) |
+| Understand the risks before exposing it | [Security](Security) |
+| Fix a problem | [Troubleshooting](Troubleshooting) |
+| Hack on it or cut a release | [Development](Development) |
+| See what changed | [Changelog](Changelog) |
+
+> **Security first.** InfraChat has **no authentication** and can run commands on your servers. Keep it on a trusted network or behind an authenticating reverse proxy. See [Security](Security).
