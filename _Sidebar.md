@@ -3,6 +3,8 @@
 - [Getting started](Getting-Started)
 - [User guide](User-Guide)
 - [Configuration](Configuration)
+- [Authentication and users](Authentication)
+- [Audit trail](Audit-Trail)
 - [Reverse proxy](Reverse-Proxy)
 - [Security](Security)
 - [Architecture and API](Architecture)
