@@ -4,6 +4,7 @@
 - [User guide](User-Guide)
 - [Configuration](Configuration)
 - [Authentication and users](Authentication)
+- [Memory](Memory)
 - [Audit trail](Audit-Trail)
 - [Reverse proxy](Reverse-Proxy)
 - [Security](Security)
