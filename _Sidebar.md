@@ -5,6 +5,7 @@
 - [Configuration](Configuration)
 - [Authentication and users](Authentication)
 - [Memory](Memory)
+- [Prompts](Prompts)
 - [Audit trail](Audit-Trail)
 - [Reverse proxy](Reverse-Proxy)
 - [Security](Security)
